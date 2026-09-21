@@ -11,8 +11,8 @@
 import { useState } from 'react';
 import mosyThemeConfigs from '../appConfigs/mosyTheme';
 
-export const SUPPORT_WHATSAPP = '254700000000'; // TODO: replace with the real Asanetic support line
-export const SUPPORT_WHATSAPP_DISPLAY = '+254 700 000 000';
+export const SUPPORT_WHATSAPP = '254710766390'; // TODO: replace with the real Asanetic support line
+export const SUPPORT_WHATSAPP_DISPLAY = '254710766390';
 
 export function BillingStyles() {
   return (
@@ -266,6 +266,74 @@ export function BillingStyles() {
         margin-top: 18px;
       }
 
+      .billing_card_wide {
+        max-width: 760px;
+      }
+
+      .billing_history_table_wrap {
+        overflow-x: auto;
+        margin: 4px -6px 0;
+      }
+
+      .billing_history_table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      .billing_history_table th {
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        opacity: 0.55;
+        padding: 8px;
+        border-bottom: 1px solid ${mosyThemeConfigs.genBorderColor}33;
+      }
+
+      .billing_history_table td {
+        padding: 11px 8px;
+        border-bottom: 1px solid ${mosyThemeConfigs.genBorderColor}1a;
+        vertical-align: top;
+      }
+
+      .billing_history_table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .billing_history_table tfoot td {
+        font-weight: 700;
+        border-bottom: 0;
+        border-top: 1px solid ${mosyThemeConfigs.genBorderColor}33;
+      }
+
+      .billing_history_status {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: ${mosyThemeConfigs.btnBg}1a;
+        color: ${mosyThemeConfigs.btnBg};
+      }
+
+      .billing_history_status.is_failed {
+        background: #e0245022;
+        color: #c81e3f;
+      }
+
+      .billing_history_empty {
+        text-align: center;
+        padding: 34px 10px;
+        opacity: 0.6;
+        font-size: 14px;
+      }
+
       .billing_badge_soft {
         display: inline-block;
         font-size: 11px;
@@ -345,7 +413,7 @@ export function BillingStyles() {
   );
 }
 
-export function BillingCard({ children, embedded = false, asset = null }) {
+export function BillingCard({ children, embedded = false, asset = null, wide = false }) {
   if (embedded) {
     // Rendered inside the /paused iframe: the parent page already supplies
     // the card chrome (logo, shadow, rounded corners), so this just lays
@@ -365,7 +433,7 @@ export function BillingCard({ children, embedded = false, asset = null }) {
 
   return (
     <div className="billing_shell">
-      <div className="billing_card">
+      <div className={`billing_card${wide ? ' billing_card_wide' : ''}`}>
         {logoSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

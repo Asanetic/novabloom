@@ -53,6 +53,7 @@ export default function PausedView({ assetId, accountId, snapshot }) {
     return (
       <BillingCard>
         <div className="billing_headline">We couldn&apos;t find this account</div>
+        {accountId ? <div className="billing_subtext">Account number: {accountId} not found</div> : null}
         <div className="billing_subtext">
           This billing link looks incomplete or out of date. Please reopen it from the app you were using.
         </div>

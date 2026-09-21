@@ -105,6 +105,7 @@ export default function PayClient({ assetId, accountId, snapshot, embedded = fal
     return (
       <BillingCard embedded={embedded}>
         <div className="billing_headline">We couldn&apos;t find this account</div>
+        {accountId ? <div className="billing_subtext">Account number: {accountId} not found</div> : null}
         <div className="billing_subtext">
           This payment link looks incomplete or out of date. Please reopen it from the app you were using.
         </div>

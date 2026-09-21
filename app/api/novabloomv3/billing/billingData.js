@@ -77,6 +77,26 @@ export async function getBillingSnapshot(assetId, accountId) {
 }
 
 // ─────────────────────────────────────────────
+// List every payment on record for one asset+account pair, most recent
+// first. Backs /billing/history — same asset_id+account_id scoping as
+// getBillingSnapshot, no admin auth, so this only ever returns rows for
+// the exact pair in the URL (same exposure level /paused already has for
+// that pair's plan/amount — this just extends it to past payments).
+// ─────────────────────────────────────────────
+export async function getBillingHistory(assetId, accountId) {
+  const safeAssetId = mmres(String(assetId || ''));
+  const safeAccountId = mmres(String(accountId || ''));
+  if (!safeAssetId || !safeAccountId) return [];
+
+  const rows = await mosyQuickSel(
+    'payments',
+    `WHERE app_id='${safeAssetId}' AND account_id='${safeAccountId}' ORDER BY paid_at DESC, primkey DESC LIMIT 200`
+  );
+
+  return Array.isArray(rows) ? rows : [];
+}
+
+// ─────────────────────────────────────────────
 // Send the M-Pesa STK prompt for an asset's active subscription.
 // Reuses the same promptMobileStk handler the admin dashboard calls
 // through /api/novabloomv3/smartapi — no new STK integration here.
