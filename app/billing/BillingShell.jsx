@@ -441,12 +441,8 @@ export function TrustSignals() {
           Instant activation
         </span>
       </div>
-      <div className="billing_mpesa_badge">
-        <span className="billing_mpesa_word">M-PESA</span>
-        Pay with Safaricom M-PESA
-      </div>
       <div className="billing_trust_note">
-        You confirm on your own phone with your M-PESA PIN. We never see or store your PIN.
+        You will receive a payment acknowledgement as proof of transaction. Instant account activation.
       </div>
     </div>
   );
