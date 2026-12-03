@@ -66,6 +66,7 @@ export async function GET(request) {
     currency : "currency", 
     pauseMessage : "pause_message", 
     bannerMessage : "banner_message", 
+    reminderDays : "reminder_days", 
     createdAt : "created_at", 
     updatedAt : "updated_at", 
 
@@ -174,6 +175,7 @@ export async function POST(SubscriptionsRequest) {
     "currency" : "?", 
     "pause_message" : "?", 
     "banner_message" : "?", 
+    "reminder_days" : "?", 
     "created_at" : "?", 
     "updated_at" : "?", 
 
@@ -283,6 +285,7 @@ export async function PUT(SubscriptionsRequest) {
     "currency" : "?", 
     "pause_message" : "?", 
     "banner_message" : "?", 
+    "reminder_days" : "?", 
     "created_at" : "?", 
     "updated_at" : "?", 
 

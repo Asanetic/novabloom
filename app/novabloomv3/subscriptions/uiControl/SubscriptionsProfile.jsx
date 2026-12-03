@@ -506,6 +506,18 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                   cellOverrides={{additionalClass: "col-md-6"}}
                   />
 
+                  <MosySmartField
+                  module="subscriptions"
+                  field="reminder_days"
+                  label="Remind / show banner days before expiry (blank = asset default)"
+                  value={subscriptionsNode?.reminder_days || ""}
+                  onChange={handleInputChange}
+                  context={{ hostParent: hostParent  }}
+                  inputOverrides={{}}
+                  type="number"
+                  cellOverrides={{additionalClass: "col-md-3"}}
+                  />
+
                   {subscriptionsNode?.primkey && (
                     <div className="form-group col-md-3 ">
                       <label >Days Until Billing</label>

@@ -475,6 +475,18 @@ export default function DigitalassetlistProfile({ dataIn = {}, dataOut = {} }) {
 
                           <MosySmartField
                           module="assets"
+                          field="reminder_days"
+                          label="Remind / show banner days before expiry (all subscriptions of this asset)"
+                          value={assetsNode?.reminder_days || ""}
+                          onChange={handleInputChange}
+                          context={{ hostParent: hostParent  }}
+                          inputOverrides={{}}
+                          type="number"
+                          cellOverrides={{additionalClass: "col-md-3 hive_data_cell"}}
+                          />
+
+                          <MosySmartField
+                          module="assets"
                           field="banner_message"
                           label="Default Banner Message (all subscriptions of this asset)"
                           value={assetsNode?.banner_message || ""}

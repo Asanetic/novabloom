@@ -60,6 +60,7 @@ export async function GET(request) {
     status : "status", 
     pauseMessage : "pause_message", 
     bannerMessage : "banner_message", 
+    reminderDays : "reminder_days", 
     description : "description", 
     createdAt : "created_at", 
     updatedAt : "updated_at", 
@@ -159,6 +160,7 @@ export async function POST(DigitalassetlistRequest) {
 
     "pause_message" : "?", 
     "banner_message" : "?", 
+    "reminder_days" : "?", 
     "asset_code" : "?", 
     "asset_name" : "?", 
     "asset_type" : "?", 
@@ -286,6 +288,7 @@ export async function PUT(DigitalassetlistRequest) {
 
     "pause_message" : "?", 
     "banner_message" : "?", 
+    "reminder_days" : "?", 
     "asset_code" : "?", 
     "asset_name" : "?", 
     "asset_type" : "?", 

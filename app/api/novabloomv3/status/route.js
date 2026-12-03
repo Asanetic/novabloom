@@ -87,7 +87,8 @@ export async function GET(request) {
     // Admin-written messages: subscription value wins, else the asset-wide default.
     const asset = await mosyQuickSel('assets', `WHERE record_id='${safeAssetId}' LIMIT 1`, 'r');
     const pick = (k) => (subscription[k] || '').trim() || ((asset && asset[k]) || '').trim() || null;
-    const msgs = { pause_message: pick('pause_message'), banner_message: pick('banner_message') };
+    const rd = parseInt(pick('reminder_days'), 10);
+    const msgs = { pause_message: pick('pause_message'), banner_message: pick('banner_message'), reminder_days: rd > 0 ? rd : null };
 
     // ── Manually suspended/paused by an admin (any reason: arrears, onboarding fees…) ──
     if (storedStatus === 'suspended' || storedStatus === 'paused') {
