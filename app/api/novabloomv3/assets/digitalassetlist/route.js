@@ -58,6 +58,8 @@ export async function GET(request) {
     assetType : "asset_type", 
     pricingType : "pricing_type", 
     status : "status", 
+    pauseMessage : "pause_message", 
+    bannerMessage : "banner_message", 
     description : "description", 
     createdAt : "created_at", 
     updatedAt : "updated_at", 
@@ -155,6 +157,8 @@ export async function POST(DigitalassetlistRequest) {
   //--- Begin  assets inputs array ---// 
   const DigitalassetlistInputsArr = {
 
+    "pause_message" : "?", 
+    "banner_message" : "?", 
     "asset_code" : "?", 
     "asset_name" : "?", 
     "asset_type" : "?", 
@@ -280,6 +284,8 @@ export async function PUT(DigitalassetlistRequest) {
   //--- Begin  assets inputs array ---// 
   const DigitalassetlistInputsArr = {
 
+    "pause_message" : "?", 
+    "banner_message" : "?", 
     "asset_code" : "?", 
     "asset_name" : "?", 
     "asset_type" : "?", 

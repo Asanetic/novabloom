@@ -460,6 +460,30 @@ export default function DigitalassetlistProfile({ dataIn = {}, dataOut = {} }) {
                           type="textarea"
                           cellOverrides={{additionalClass: "col-md-12 hive_data_cell"}}
                           />
+
+                          <MosySmartField
+                          module="assets"
+                          field="pause_message"
+                          label="Default Suspension Message (all subscriptions of this asset)"
+                          value={assetsNode?.pause_message || ""}
+                          onChange={handleInputChange}
+                          context={{ hostParent: hostParent  }}
+                          inputOverrides={{}}
+                          type="textarea"
+                          cellOverrides={{additionalClass: "col-md-6 hive_data_cell"}}
+                          />
+
+                          <MosySmartField
+                          module="assets"
+                          field="banner_message"
+                          label="Default Banner Message (all subscriptions of this asset)"
+                          value={assetsNode?.banner_message || ""}
+                          onChange={handleInputChange}
+                          context={{ hostParent: hostParent  }}
+                          inputOverrides={{}}
+                          type="textarea"
+                          cellOverrides={{additionalClass: "col-md-6 hive_data_cell"}}
+                          />
                           
                         </div>
                         

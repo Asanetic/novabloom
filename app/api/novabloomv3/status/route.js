@@ -84,6 +84,23 @@ export async function GET(request) {
 
     const storedStatus = (subscription.status || '').toLowerCase();
 
+    // Admin-written messages: subscription value wins, else the asset-wide default.
+    const asset = await mosyQuickSel('assets', `WHERE record_id='${safeAssetId}' LIMIT 1`, 'r');
+    const pick = (k) => (subscription[k] || '').trim() || ((asset && asset[k]) || '').trim() || null;
+    const msgs = { pause_message: pick('pause_message'), banner_message: pick('banner_message') };
+
+    // ── Manually suspended/paused by an admin (any reason: arrears, onboarding fees…) ──
+    if (storedStatus === 'suspended' || storedStatus === 'paused') {
+      return Response.json({
+        block: true,
+        state: 'suspended',
+        expired_url: pausedUrl,
+        usernoteurl: userNoteUrl,
+        pay_url: payUrl,
+        ...msgs
+      });
+    }
+
     // ── Explicitly cancelled — always hard block regardless of dates ──
     if (storedStatus === 'cancelled') {
       return Response.json({
@@ -91,7 +108,8 @@ export async function GET(request) {
         state: 'cancelled',
         expired_url: pausedUrl,
         usernoteurl: userNoteUrl,
-        pay_url: payUrl
+        pay_url: payUrl,
+        ...msgs
       });
     }
 
@@ -102,11 +120,16 @@ export async function GET(request) {
     const overdueDays = daysOverdue(subscription.next_billing_date);
 
     // Not overdue yet (or no next_billing_date to check) — active.
+    // days_left (whole days until the billing date, 0 = due today) lets apps show an
+    // "expiring soon" banner; null when there is no date to count down to.
     if (overdueDays === null || overdueDays <= 0) {
       return Response.json({
         block: false,
         state: 'active',
-        pay_url: payUrl
+        pay_url: payUrl,
+        next_billing_date: subscription.next_billing_date || null,
+        days_left: overdueDays === null ? null : Math.max(0, Math.ceil(-overdueDays)),
+        ...msgs
       });
     }
 
@@ -115,7 +138,10 @@ export async function GET(request) {
       return Response.json({
         block: false,
         state: 'grace',
-        pay_url: payUrl
+        pay_url: payUrl,
+        next_billing_date: subscription.next_billing_date || null,
+        days_left: 0,
+        ...msgs
       });
     }
 
@@ -125,7 +151,8 @@ export async function GET(request) {
       state: 'expired',
       expired_url: pausedUrl,
       usernoteurl: userNoteUrl,
-      pay_url: payUrl
+      pay_url: payUrl,
+      ...msgs
     });
   } catch (err) {
     console.error('status GET failed:', err);

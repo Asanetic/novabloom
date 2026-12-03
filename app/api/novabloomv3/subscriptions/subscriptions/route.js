@@ -64,6 +64,8 @@ export async function GET(request) {
     billingCycle : "billing_cycle", 
     amount : "amount", 
     currency : "currency", 
+    pauseMessage : "pause_message", 
+    bannerMessage : "banner_message", 
     createdAt : "created_at", 
     updatedAt : "updated_at", 
 
@@ -170,6 +172,8 @@ export async function POST(SubscriptionsRequest) {
     "billing_cycle" : "?", 
     "amount" : "?", 
     "currency" : "?", 
+    "pause_message" : "?", 
+    "banner_message" : "?", 
     "created_at" : "?", 
     "updated_at" : "?", 
 
@@ -277,6 +281,8 @@ export async function PUT(SubscriptionsRequest) {
     "billing_cycle" : "?", 
     "amount" : "?", 
     "currency" : "?", 
+    "pause_message" : "?", 
+    "banner_message" : "?", 
     "created_at" : "?", 
     "updated_at" : "?", 
 

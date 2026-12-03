@@ -63,7 +63,10 @@ export default function PausedView({ assetId, accountId, snapshot }) {
   }
 
   const { subscription, state, asset } = snapshot;
-  const copy = COPY[state] || COPY.expired;
+  const base = COPY[state] || COPY.expired;
+  // Admin-written message (subscription first, then asset-wide) replaces the default subtext
+  const custom = (subscription?.pause_message || asset?.pause_message || '').trim();
+  const copy = custom ? { ...base, subtext: custom } : base;
 
   if (paid) {
     return (

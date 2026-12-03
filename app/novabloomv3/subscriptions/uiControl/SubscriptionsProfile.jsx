@@ -397,6 +397,7 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                     <option  value={subscriptionsNode?.status || ""}>{subscriptionsNode?.status || "Select Status"}</option>
                     <option>active</option>
                     <option>paused</option>
+                    <option>suspended</option>
                     <option>cancelled</option>
                     <option>expired</option>
                     <option>pending</option>
@@ -481,6 +482,30 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                   </div>
                   
                   
+                  <MosySmartField
+                  module="subscriptions"
+                  field="pause_message"
+                  label="Custom Suspension Message (shown on the paused page instead of the default)"
+                  value={subscriptionsNode?.pause_message || ""}
+                  onChange={handleInputChange}
+                  context={{ hostParent: hostParent  }}
+                  inputOverrides={{placeholder: "e.g. Subscription paused due to pending arrears / onboarding fees unpaid"}}
+                  type="textarea"
+                  cellOverrides={{additionalClass: "col-md-6"}}
+                  />
+
+                  <MosySmartField
+                  module="subscriptions"
+                  field="banner_message"
+                  label="Custom Banner Message (overrides the expiry notice banner)"
+                  value={subscriptionsNode?.banner_message || ""}
+                  onChange={handleInputChange}
+                  context={{ hostParent: hostParent  }}
+                  inputOverrides={{placeholder: "e.g. Please clear your balance by Friday to avoid interruption"}}
+                  type="textarea"
+                  cellOverrides={{additionalClass: "col-md-6"}}
+                  />
+
                   {subscriptionsNode?.primkey && (
                     <div className="form-group col-md-3 ">
                       <label >Days Until Billing</label>

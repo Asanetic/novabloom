@@ -19,7 +19,7 @@ function hasDatePassed(dateValue) {
 
 function resolveState(subscription) {
   const status = (subscription?.status || '').toLowerCase();
-  if (status === 'suspended') return 'suspended';
+  if (status === 'suspended' || status === 'paused') return 'suspended';
   if (status === 'expired') return 'expired';
   if (hasDatePassed(subscription?.next_billing_date)) return 'expired';
   return 'active';
