@@ -85,8 +85,9 @@ export async function GET(request) {
     const storedStatus = (subscription.status || '').toLowerCase();
 
     // Admin-written messages: subscription value wins, else the asset-wide default.
-    const asset = await mosyQuickSel('assets', `WHERE record_id='${safeAssetId}' LIMIT 1`, 'r');
-    const pick = (k) => (subscription[k] || '').trim() || ((asset && asset[k]) || '').trim() || null;
+    const asset = await mosyQuickSel('assets', `WHERE record_id='${safeAssetId}' LIMIT 1`, 'r').catch(() => null);
+    const str = (v) => (v === null || v === undefined ? '' : String(v).trim());
+    const pick = (k) => str(subscription[k]) || str(asset && asset[k]) || null;
     const rd = parseInt(pick('reminder_days'), 10);
     const msgs = { pause_message: pick('pause_message'), banner_message: pick('banner_message'), reminder_days: rd > 0 ? rd : null };
 
