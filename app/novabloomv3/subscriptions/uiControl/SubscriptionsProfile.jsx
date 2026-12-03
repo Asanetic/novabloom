@@ -496,7 +496,7 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                   <MosySmartField
                   module="subscriptions"
                   field="pause_message"
-                  label="Custom Suspension Message (shown on the paused page instead of the default)"
+                  label="Custom Suspension Message (paused page; use {{expiry_date}}, {{days_overdue}}, {{amount}}, {{currency}}, {{asset_name}})"
                   value={subscriptionsNode?.pause_message || ""}
                   onChange={handleInputChange}
                   context={{ hostParent: hostParent  }}
@@ -508,7 +508,7 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                   <MosySmartField
                   module="subscriptions"
                   field="banner_message"
-                  label="Custom Banner Message (overrides the expiry notice banner)"
+                  label="Custom Banner Message (overrides the expiry notice banner; use {{expiring_in_days}}, {{days_text}}, {{expiry_date}})"
                   value={subscriptionsNode?.banner_message || ""}
                   onChange={handleInputChange}
                   context={{ hostParent: hostParent  }}

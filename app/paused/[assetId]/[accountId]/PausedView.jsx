@@ -3,6 +3,11 @@
 import { useEffect, useState } from 'react';
 import { BillingCard, RefreshHostButton, SupportLine } from '../../../billing/BillingShell';
 
+// {{placeholders}} usable in custom messages
+function fillTemplate(text, v) {
+  return String(text || '').replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (v[k] === undefined || v[k] === null ? '' : String(v[k])));
+}
+
 function formatDate(dateValue) {
   if (!dateValue) return '';
   const d = new Date(dateValue);
@@ -76,7 +81,13 @@ export default function PausedView({ assetId, accountId, snapshot }) {
   // Admin-written message (subscription first, then asset-wide) replaces the default subtext
   const custom = (subscription?.pause_message || asset?.pause_message || '').trim();
   const customTitle = (subscription?.pause_title || asset?.pause_title || '').trim();
-  const copy = { ...base, ...(custom && { subtext: custom }), ...(customTitle && { headline: customTitle }) };
+  const vars = {
+    expiry_date: formatDate(subscription?.next_billing_date),
+    days_overdue: subscription?.next_billing_date ? Math.max(0, Math.floor((Date.now() - new Date(subscription.next_billing_date).getTime()) / 86400000)) : '',
+    amount: subscription?.amount, currency: subscription?.currency, account_id: accountId,
+    asset_name: asset?.asset_name
+  };
+  const copy = { ...base, ...(custom && { subtext: fillTemplate(custom, vars) }), ...(customTitle && { headline: fillTemplate(customTitle, vars) }) };
 
   if (paid) {
     return (
