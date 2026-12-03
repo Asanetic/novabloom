@@ -484,6 +484,17 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                   
                   <MosySmartField
                   module="subscriptions"
+                  field="pause_title"
+                  label="Custom Suspension Title (replaces e.g. 'Your subscription has expired')"
+                  value={subscriptionsNode?.pause_title || ""}
+                  onChange={handleInputChange}
+                  context={{ hostParent: hostParent  }}
+                  inputOverrides={{}}
+                  cellOverrides={{additionalClass: "col-md-12"}}
+                  />
+
+                  <MosySmartField
+                  module="subscriptions"
                   field="pause_message"
                   label="Custom Suspension Message (shown on the paused page instead of the default)"
                   value={subscriptionsNode?.pause_message || ""}

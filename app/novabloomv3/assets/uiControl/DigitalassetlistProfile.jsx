@@ -463,6 +463,17 @@ export default function DigitalassetlistProfile({ dataIn = {}, dataOut = {} }) {
 
                           <MosySmartField
                           module="assets"
+                          field="pause_title"
+                          label="Default Suspension Title (all subscriptions of this asset)"
+                          value={assetsNode?.pause_title || ""}
+                          onChange={handleInputChange}
+                          context={{ hostParent: hostParent  }}
+                          inputOverrides={{}}
+                          cellOverrides={{additionalClass: "col-md-12 hive_data_cell"}}
+                          />
+
+                          <MosySmartField
+                          module="assets"
                           field="pause_message"
                           label="Default Suspension Message (all subscriptions of this asset)"
                           value={assetsNode?.pause_message || ""}
