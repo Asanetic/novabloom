@@ -508,7 +508,7 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
                   <MosySmartField
                   module="subscriptions"
                   field="banner_message"
-                  label="Custom Banner Message (overrides the expiry notice banner; use {{expiring_in_days}}, {{days_text}}, {{expiry_date}})"
+                  label="Custom Banner Message (overrides the expiry notice banner; use {{days_text}}, {{expiry_date}}, {{amount_text}}, {{amount}}, {{currency}})"
                   value={subscriptionsNode?.banner_message || ""}
                   onChange={handleInputChange}
                   context={{ hostParent: hostParent  }}

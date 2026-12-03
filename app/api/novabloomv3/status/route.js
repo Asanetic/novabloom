@@ -89,7 +89,7 @@ export async function GET(request) {
     const str = (v) => (v === null || v === undefined ? '' : String(v).trim());
     const pick = (k) => str(subscription[k]) || str(asset && asset[k]) || null;
     const rd = parseInt(pick('reminder_days'), 10);
-    const msgs = { pause_message: pick('pause_message'), banner_message: pick('banner_message'), reminder_days: rd > 0 ? rd : null };
+    const msgs = { pause_message: pick('pause_message'), banner_message: pick('banner_message'), reminder_days: rd > 0 ? rd : null, amount: subscription.amount ?? null, currency: subscription.currency || null };
 
     // ── Manually suspended/paused by an admin (any reason: arrears, onboarding fees…) ──
     if (storedStatus === 'suspended' || storedStatus === 'paused') {
