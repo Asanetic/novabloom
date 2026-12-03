@@ -519,6 +519,17 @@ export default function SubscriptionsProfile({ dataIn = {}, dataOut = {} }) {
 
                   <MosySmartField
                   module="subscriptions"
+                  field="banner_button"
+                  label="Banner button label (blank = asset default)"
+                  value={subscriptionsNode?.banner_button || ""}
+                  onChange={handleInputChange}
+                  context={{ hostParent: hostParent  }}
+                  inputOverrides={{placeholder: "e.g. Activate / Extend (default: Renew now)"}}
+                  cellOverrides={{additionalClass: "col-md-3"}}
+                  />
+
+                  <MosySmartField
+                  module="subscriptions"
                   field="reminder_days"
                   label="Remind / show banner days before expiry (blank = asset default)"
                   value={subscriptionsNode?.reminder_days || ""}

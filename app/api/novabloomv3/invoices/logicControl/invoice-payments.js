@@ -10,6 +10,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { magicRandomStr, mosyQddata, mosyRightNow, mosySqlInsert, mosySqlUpdate, mosySumRows } from '../../../apiUtils/dataControl/dataUtils';
 import { mosySendSMS } from '../../../apiUtils/dataControl/send-sms';
 
+// Calendar date in server local time (toISOString() would roll back a day east of UTC)
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 // ════════════════════════════════════════════════════════════════
 // COMMON UTILITIES IMPORT
 // ════════════════════════════════════════════════════════════════
@@ -118,9 +121,9 @@ export async function addInvoicePayments({auth, payload}) {
                         await mosySqlUpdate(
                             "subscriptions",
                             {
-                                start_date: baseDate.toISOString().slice(0, 10),
-                                end_date: newEnd.toISOString().slice(0, 10),
-                                next_billing_date: newEnd.toISOString().slice(0, 10),
+                                start_date: ymd(baseDate),
+                                end_date: ymd(newEnd),
+                                next_billing_date: ymd(newEnd),
                                 status: "active",
                                 updated_at: mosyRightNow(),
                             },

@@ -436,10 +436,6 @@ export function TrustSignals() {
           <svg {...TRUST_ICON}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
           Secure checkout
         </span>
-        <span className="billing_trust_item">
-          <svg {...TRUST_ICON}><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></svg>
-          Instant activation
-        </span>
       </div>
       <div className="billing_trust_note">
         You will receive a payment acknowledgement as proof of transaction. Instant account activation.

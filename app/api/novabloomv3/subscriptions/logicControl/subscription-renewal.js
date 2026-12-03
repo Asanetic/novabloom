@@ -13,6 +13,9 @@ import { NextResponse } from 'next/server';
 import { magicRandomStr, mosyQddata, mosyRightNow, mosySqlInsert, mosySqlUpdate } from '../../../apiUtils/dataControl/dataUtils';
 import { mosySendSMS } from '../../../apiUtils/dataControl/send-sms';
 
+// Calendar date in server local time (toISOString() would roll back a day east of UTC)
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 
 // ════════════════════════════════════════════════════════════════
 // HANDLER: renewSubscription
@@ -100,9 +103,9 @@ export async function renewSubscription({ auth, payload }) {
     await mosySqlUpdate(
       'subscriptions',
       {
-        start_date: baseDate.toISOString().slice(0, 10),
-        end_date: newEnd.toISOString().slice(0, 10),
-        next_billing_date: newEnd.toISOString().slice(0, 10),
+        start_date: ymd(baseDate),
+        end_date: ymd(newEnd),
+        next_billing_date: ymd(newEnd),
         status: 'active',
         updated_at: mosyRightNow()
       },
@@ -127,7 +130,7 @@ export async function renewSubscription({ auth, payload }) {
         `Dear customer, your ${subscription?.subscription_name} subscription has been renewed. ` +
         `\nAmount: ${amount} ${subscription.currency}. ` +
         `\nRef No: ${ref_no} ` +
-        `\nValid until ${newEnd.toISOString().slice(0, 10)}.`;
+        `\nValid until ${ymd(newEnd)}.`;
 
       mosySendSMS(user.phone_number, smsMessage)
         .catch(err =>
@@ -143,7 +146,7 @@ export async function renewSubscription({ auth, payload }) {
       message: 'Subscription renewed successfully',
       data: {
         subscription_id,
-        valid_until: newEnd.toISOString().slice(0, 10),
+        valid_until: ymd(newEnd),
         billing_days: billingDays
       }
     });
