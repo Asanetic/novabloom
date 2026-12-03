@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
-import { BillingCard, RefreshHostButton, SupportLine } from '../../../BillingShell';
+import { BillingCard, RefreshHostButton, SupportLine, TrustSignals } from '../../../BillingShell';
 
 // Same tuned constants the admin dashboard's M-Pesa flow already ships
 // with (see payment-manager-client.jsx / prompt-payment.jsx) — not
@@ -280,6 +280,7 @@ export default function PayClient({ assetId, accountId, snapshot, embedded = fal
           own Refresh button, and this frame's window.top is the same
           host window either way so a second one here would be redundant. */}
       {!embedded ? <RefreshHostButton /> : null}
+      <TrustSignals />
       <SupportLine />
     </BillingCard>
   );

@@ -162,6 +162,14 @@ export function BillingStyles() {
         opacity: 0.8;
       }
 
+      .billing_trust { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.08); }
+      .billing_trust_row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; font-size: 12px; color: #4b5563; }
+      .billing_trust_item { display: inline-flex; align-items: center; gap: 6px; }
+      .billing_trust_item svg { flex: none; }
+      .billing_mpesa_badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 14px; border-radius: 999px; background: #f0faf3; border: 1px solid #bfe6cb; font-size: 12px; color: #1d6b3a; }
+      .billing_mpesa_word { font-weight: 800; letter-spacing: 0.5px; color: #fff; background: #3fae49; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+      .billing_trust_note { margin-top: 10px; font-size: 11.5px; color: #6b7280; line-height: 1.4; }
+
       .billing_support {
         margin-top: 22px;
         font-size: 12.5px;
@@ -410,6 +418,37 @@ export function BillingStyles() {
         }
       }
     `}</style>
+  );
+}
+
+const TRUST_ICON = { width: 15, height: 15, viewBox: '0 0 24 24', fill: 'none', stroke: '#2e7d32', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+
+// Reassurance strip for payment screens: encrypted connection, M-Pesa, no PIN handling.
+export function TrustSignals() {
+  return (
+    <div className="billing_trust">
+      <div className="billing_trust_row">
+        <span className="billing_trust_item">
+          <svg {...TRUST_ICON}><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          256-bit SSL encrypted
+        </span>
+        <span className="billing_trust_item">
+          <svg {...TRUST_ICON}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
+          Secure checkout
+        </span>
+        <span className="billing_trust_item">
+          <svg {...TRUST_ICON}><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></svg>
+          Instant activation
+        </span>
+      </div>
+      <div className="billing_mpesa_badge">
+        <span className="billing_mpesa_word">M-PESA</span>
+        Pay with Safaricom M-PESA
+      </div>
+      <div className="billing_trust_note">
+        You confirm on your own phone with your M-PESA PIN. We never see or store your PIN.
+      </div>
+    </div>
   );
 }
 
