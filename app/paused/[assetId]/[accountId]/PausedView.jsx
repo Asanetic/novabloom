@@ -10,6 +10,15 @@ function formatDate(dateValue) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+// Admin-written rich text: keep basic formatting, drop anything executable.
+function cleanHtml(html) {
+  return String(html || '')
+    .replace(/<\s*(script|style|iframe|object|embed|link|meta)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+    .replace(/<\s*(script|style|iframe|object|embed|link|meta)[^>]*>/gi, '')
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*("|')?\s*javascript:[^"'>\s]*("|')?/gi, '$1="#"');
+}
+
 const COPY = {
   expired: {
     badge: 'Renewal needed',
@@ -83,8 +92,8 @@ export default function PausedView({ assetId, accountId, snapshot }) {
   return (
     <BillingCard asset={asset}>
       <span className={`billing_badge_soft ${copy.badgeClass}`}>{copy.badge}</span>
-      <div className="billing_headline">{copy.headline}</div>
-      <div className="billing_subtext">{copy.subtext}</div>
+      <div className="billing_headline" dangerouslySetInnerHTML={{ __html: cleanHtml(copy.headline) }} />
+      <div className="billing_subtext" style={{ whiteSpace: 'pre-line' }} dangerouslySetInnerHTML={{ __html: cleanHtml(copy.subtext) }} />
 
       <div className="billing_summary">
         <div className="billing_summary_row">
